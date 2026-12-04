@@ -2,7 +2,7 @@ package com.mitocode.controller;
 
 import com.mitocode.model.Patient;
 import com.mitocode.service.IPatientService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.hateoas.EntityModel;
@@ -19,11 +19,10 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 import static org.springframework.http.HttpStatus.OK;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/v1/patients")
 public class PatientController {
-	
-	@Autowired
-	private IPatientService service;
+	private final IPatientService service;
 
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Patient>> findAll() {

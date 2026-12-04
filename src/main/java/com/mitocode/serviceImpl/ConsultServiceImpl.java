@@ -7,11 +7,11 @@ import com.mitocode.repo.IConsultExamRepo;
 import com.mitocode.repo.IConsultRepo;
 import com.mitocode.repo.IGenericRepo;
 import com.mitocode.service.IConsultService;
+import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import javax.transaction.Transactional;
@@ -21,13 +21,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ConsultServiceImpl extends CRUDImpl<Consult,Integer>  implements IConsultService {
 
-	@Autowired
-	private IConsultRepo repo;
-	
-	@Autowired
-	private IConsultExamRepo ceRepo;
+	private final IConsultRepo repo;
+	private final IConsultExamRepo ceRepo;
 
 	@Override
 	protected IGenericRepo<Consult, Integer> getRepo() {

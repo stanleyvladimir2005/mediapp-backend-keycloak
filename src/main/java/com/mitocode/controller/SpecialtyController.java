@@ -2,7 +2,7 @@ package com.mitocode.controller;
 
 import com.mitocode.model.Specialty;
 import com.mitocode.service.ISpecialtyService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.hateoas.EntityModel;
@@ -20,11 +20,10 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 import static org.springframework.http.HttpStatus.OK;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/v1/specialtys")
 public class SpecialtyController {
-	
-	@Autowired
-	private ISpecialtyService service;
+	private final ISpecialtyService service;
 
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Specialty>> findAll() {

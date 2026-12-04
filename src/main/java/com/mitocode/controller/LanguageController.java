@@ -1,6 +1,6 @@
 package com.mitocode.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,17 +13,12 @@ import javax.servlet.http.HttpServletResponse;
 import java.util.Locale;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/languages")
 public class LanguageController {
-
-    @Autowired
-    private LocaleResolver localeResolver;
-
-    @Autowired
-    private HttpServletRequest httpServletRequest;
-
-    @Autowired
-    private HttpServletResponse httpServletResponse;
+    private final LocaleResolver localeResolver;
+    private final  HttpServletRequest httpServletRequest;
+    private final HttpServletResponse httpServletResponse;
 
     @GetMapping("/locale/{loc}")
     public ResponseEntity<Void> changeLocale(@PathVariable("loc") String loc) {

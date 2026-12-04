@@ -2,7 +2,7 @@ package com.mitocode.controller;
 
 import com.mitocode.model.ConsultExam;
 import com.mitocode.service.IConsultExamService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/v1/consult-exams")
 public class ConsultExamController {
 
-	@Autowired
-	private IConsultExamService service;
+	private final IConsultExamService service;
 	
 	@GetMapping(value = "/{idConsult}")
 	public ResponseEntity<List<ConsultExam>> listar(@PathVariable("idConsult") Integer idConsult) {

@@ -2,6 +2,7 @@ package com.mitocode.serviceImpl;
 
 import com.mitocode.model.User;
 import com.mitocode.repo.IUserRepo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -13,10 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserDetailsService {
-
-    @Autowired
-    private IUserRepo repo;
+    private final IUserRepo repo;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -26,7 +26,9 @@ public class UserServiceImpl implements UserDetailsService {
 
         List<GrantedAuthority> roles = new ArrayList<>();
         user.getRoles().forEach(rol -> {roles.add(new SimpleGrantedAuthority(rol.getName()));
-        });        return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(),
+        });
+
+        return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(),
                 user.isEnabled(), true, true, true, roles);
     }
 }

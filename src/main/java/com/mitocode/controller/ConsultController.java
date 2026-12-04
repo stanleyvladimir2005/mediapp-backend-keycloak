@@ -8,7 +8,7 @@ import com.mitocode.model.Consult;
 import com.mitocode.model.MediaFile;
 import com.mitocode.service.IConsultService;
 import com.mitocode.service.IMediaFileService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
@@ -28,14 +28,11 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 import static org.springframework.http.HttpStatus.OK;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/v1/consults")
 public class ConsultController {
-	
-	@Autowired
-	private IConsultService service;
-	
-	@Autowired
-	private IMediaFileService mediaFileService;
+	private final IConsultService service;
+	private final IMediaFileService mediaFileService;
 
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Consult>> findAll() {
@@ -81,22 +78,19 @@ public class ConsultController {
 		List<ConsultDTO> consultDTO = new ArrayList<>();
 		consults = service.findAll();
 
-		for (Consult c : consults) {
-			ConsultDTO d = new ConsultDTO();
-			d.setIdConsulta(c.getIdConsult());
-			d.setMedic(c.getMedic());
-			d.setPatient(c.getPatient());
-
-			WebMvcLinkBuilder linkTo = linkTo(methodOn(ConsultController.class).findById((c.getIdConsult())));
-			d.add(linkTo.withSelfRel());
-
-			WebMvcLinkBuilder linkTo1 = linkTo(methodOn(PatientController.class).findById((c.getPatient().getIdPatient())));
-			d.add(linkTo1.withSelfRel());
-
-			WebMvcLinkBuilder linkTo2 = linkTo(methodOn(MedicController.class).findById((c.getMedic().getIdMedic())));
-			d.add(linkTo2.withSelfRel());
-			consultDTO.add(d);
-		}
+        consults.forEach(c -> {
+            ConsultDTO d = new ConsultDTO();
+            d.setIdConsulta(c.getIdConsult());
+            d.setMedic(c.getMedic());
+            d.setPatient(c.getPatient());
+            WebMvcLinkBuilder linkTo = linkTo(methodOn(ConsultController.class).findById((c.getIdConsult())));
+            d.add(linkTo.withSelfRel());
+            WebMvcLinkBuilder linkTo1 = linkTo(methodOn(PatientController.class).findById((c.getPatient().getIdPatient())));
+            d.add(linkTo1.withSelfRel());
+            WebMvcLinkBuilder linkTo2 = linkTo(methodOn(MedicController.class).findById((c.getMedic().getIdMedic())));
+            d.add(linkTo2.withSelfRel());
+            consultDTO.add(d);
+        });
 		return consultDTO;
 	}
 

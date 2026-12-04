@@ -5,6 +5,8 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
+
 @Service
 public class AuthServiceImpl {
 
@@ -19,11 +21,8 @@ public class AuthServiceImpl {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         for (GrantedAuthority gra : auth.getAuthorities()) {
             String rolUser = gra.getAuthority();
-            for (String rolMet : methodRoles) {
-                if (rolUser.equalsIgnoreCase(rolMet)) {
-                    rpta = true;
-                    break;
-                }
+            if (Arrays.stream(methodRoles).anyMatch(rolUser::equalsIgnoreCase)) {
+                rpta = true;
             }
         }
         return rpta;
